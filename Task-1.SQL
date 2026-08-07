@@ -92,7 +92,7 @@ JOIN StaffJoins sj ON s.sid = sj.sid
 JOIN College c      ON sj.cname = c.cname
 WHERE c.cname = 'C1' AND sj.salary > 15000;
 
--- Q4. Find the Staff Whose Date of Joining is in 2005 ?
+-- Q4. Find the Staff Whose Date of Joining is 2005 ?
 SELECT s.sname, sj.doj
 FROM Staffs s
 JOIN StaffJoins sj ON s.sid = sj.sid
@@ -129,7 +129,7 @@ FROM Staffs s
 JOIN StaffJoins sj ON s.sid = sj.sid
 ORDER BY sj.salary ASC;
 
--- Q10. Find the Staff Who Earn a Salary Greater than the Average Salary of their College ?
+-- Q10. Find the Staff that Earn a Higher Salary Who Earn Greater than the Average Salary of their College ?
 SELECT s.sname, sj.cname, sj.salary
 FROM Staffs s
 JOIN StaffJoins sj ON s.sid = sj.sid
