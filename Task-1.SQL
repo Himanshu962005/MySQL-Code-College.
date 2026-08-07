@@ -1,6 +1,6 @@
-/* Create the following table in MySQL :
+/* Create the Following Table in MySQL :
 1. College (cname, city, caddress, cphone).
-2. Staffjoins (sid, cname, dept, doj, post, salary).
+2. StaffJoins (sid, cname, dept, doj, post, salary).
 3. Staffs (sid, sname, saddress, scontacts).
 4. Teaching (sid, class, paperid, fsession, tsession).
 5. Subject (paperid, subject, paper, papername).
@@ -49,7 +49,7 @@ CREATE TABLE Subject (
     paperid    VARCHAR(10) PRIMARY KEY,
     subject    VARCHAR(50),
     paper      VARCHAR(50),
-    papername  VARCHAR(50)
+    papername  VARCHAR(50)0
 );
 INSERT INTO Subject (paperid, subject, paper, papername) VALUES
 ('P1', 'Computer',    'Data Structures', 'DS101'),
@@ -68,58 +68,68 @@ INSERT INTO Teaching (sid, class, paperid, fsession, tsession) VALUES
 ('S1', 'BCA-I',  'P1', '2023', '2024'),
 ('S2', 'BCA-II', 'P2', '2023', '2024'),
 ('S3', 'BCA-I',  'P3', '2023', '2024');
+
 -- Write the Queries to Perform the Following Operations ?
--- 1. List the Name and Post of a Teacher Teaching a Computer Subject ?
+-- Q1. List the Name and Post of a Teacher Teaching a Computer Subject ?
 SELECT s.sname, sj.post
 FROM Staffs s
 JOIN StaffJoins sj ON s.sid = sj.sid
 JOIN Teaching t     ON s.sid = t.sid
 JOIN Subject sub    ON t.paperid = sub.paperid
 WHERE sub.subject = 'Computer';
--- 2. List the Name and City of All Staff Working in your College ?
+
+-- Q2. List the Name and City of All Staff Working in your College ?
 SELECT s.sname, c.city
 FROM Staffs s
 JOIN StaffJoins sj ON s.sid = sj.sid
 JOIN College c      ON sj.cname = c.cname
 WHERE c.cname = 'C1';   -- replace 'C1' with your college's cname
--- 3. List the Name and City of All Staff Working in your College Who Earn More Than 15000 ?
+
+-- Q3. List the Name and City of All Staff Working in your College Who Earn More Than 15000 ?
 SELECT s.sname, c.city
 FROM Staffs s
 JOIN StaffJoins sj ON s.sid = sj.sid
 JOIN College c      ON sj.cname = c.cname
 WHERE c.cname = 'C1' AND sj.salary > 15000;
--- 4. Find the Staff Whose Date of Joining is in 2005 ?
+
+-- Q4. Find the Staff Whose Date of Joining is in 2005 ?
 SELECT s.sname, sj.doj
 FROM Staffs s
 JOIN StaffJoins sj ON s.sid = sj.sid
 WHERE YEAR(sj.doj) = 2005;
--- 5. Find the Staff Whose Names Start with 'M' or 'R' and 'A' and/or 7 Characters Long ?
+
+-- Q5. Find the Staff Whose Names Start with 'M' or 'R' and 'A' and/or 7 Characters Long ?
 SELECT sname
 FROM Staffs
 WHERE LENGTH(sname) = 7
   AND (sname LIKE 'M%' OR sname LIKE 'R%' OR sname LIKE 'A%');
--- 6. Modify the Database so that Staff N1 Now Works in C2 College ?
+
+-- Q6. Modify the Database so that Staff N1 Now Works in C2 College ?
 UPDATE StaffJoins
 SET cname = 'C2'
 WHERE sid = 'N1';
--- 7. List Maximum, Average, Minimum Salary of Each College ?
+
+-- Q7. List Maximum, Average, Minimum Salary of Each College ?
 SELECT cname,
        MAX(salary) AS max_salary,
        AVG(salary) AS avg_salary,
        MIN(salary) AS min_salary
 FROM StaffJoins
 GROUP BY cname;
--- 8. Acquire Details of Staff by Name in a College or Each College ?
+
+-- Q8. Acquire Details of Staff by Name in a College or Each College ?
 SELECT s.*, sj.*
 FROM Staffs s
 JOIN StaffJoins sj ON s.sid = sj.sid
 WHERE s.sname = 'Manisha' AND sj.cname = 'C1';
--- 9. List Names of Staff in Ascending Order According to Salary Who are Working in All Colleges ?
+
+-- Q9. List Names of Staff in Ascending Order According to Salary Who are Working in All Colleges ?
 SELECT s.sname, sj.cname, sj.salary
 FROM Staffs s
 JOIN StaffJoins sj ON s.sid = sj.sid
 ORDER BY sj.salary ASC;
--- 10. Find the Staff Who Earn a Salary Greater than the Average Salary of their College ?
+
+-- Q10. Find the Staff Who Earn a Salary Greater than the Average Salary of their College ?
 SELECT s.sname, sj.cname, sj.salary
 FROM Staffs s
 JOIN StaffJoins sj ON s.sid = sj.sid
